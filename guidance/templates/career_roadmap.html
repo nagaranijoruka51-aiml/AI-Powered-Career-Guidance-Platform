@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Career Roadmap{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5 mb-5">
+
+    <div class="card shadow-lg border-0">
+        <div class="card-header bg-primary text-white text-center">
+            <h2>🚀 Your Career Roadmap</h2>
+            <p class="mb-0">AI Generated Career Guidance</p>
+        </div>
+
+        <div class="card-body">
+
+            <!-- Career -->
+            <div class="mb-4">
+                <h3 class="text-success">
+                    Recommended Career
+                </h3>
+
+                <div class="alert alert-success">
+                    <h4>{{ career }}</h4>
+                </div>
+            </div>
+
+            <!-- Skills -->
+            <div class="mb-4">
+                <h3 class="text-primary">
+                    Required Skills
+                </h3>
+
+                <div class="row">
+
+                    {% for skill in skills %}
+                    <div class="col-md-4 mb-2">
+                        <div class="card border-primary">
+                            <div class="card-body text-center">
+                                {{ skill }}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+
+                </div>
+            </div>
+
+            <!-- Courses -->
+            <div class="mb-4">
+
+                <h3 class="text-warning">
+                    Recommended Courses
+                </h3>
+
+                <ul class="list-group">
+
+                    {% for course in courses %}
+                    <li class="list-group-item">
+                        📘 {{ course }}
+                    </li>
+                    {% endfor %}
+
+                </ul>
+
+            </div>
+
+            <!-- Roadmap -->
+            <div class="mb-4">
+
+                <h3 class="text-danger">
+                    Learning Roadmap
+                </h3>
+
+                <div class="timeline">
+
+                    {% for step in roadmap %}
+
+                    <div class="card mb-3 border-success shadow-sm">
+                        <div class="card-body">
+
+                            <h5 class="text-success">
+                                Step {{ forloop.counter }}
+                            </h5>
+
+                            <p class="mb-0">
+                                {{ step }}
+                            </p>
+
+                        </div>
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <!-- Buttons -->
+
+            <div class="text-center">
+
+                <a href="{% url 'assessment' %}" class="btn btn-primary">
+                    Take Assessment Again
+                </a>
+
+                <a href="{% url 'dashboard' %}" class="btn btn-success">
+                    Dashboard
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="col-md-8">
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h4>📋 Career Assessment</h4>
+                    <p>Evaluate your skills and interests.</p>
+                    <a href="{% url 'assessment' %}" class="btn btn-success">
+                        Start
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h4>🎯 AI Recommendation</h4>
+                    <p>View your personalized career suggestions.</p>
+                    <a href="{% url 'recommendation' %}" class="btn btn-info">
+                        View
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h4>🤖 AI Chatbot</h4>
+                    <p>Ask career-related questions.</p>
+                    <a href="{% url 'chatbot' %}" class="btn btn-warning">
+                        Open
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h4>📄 Resume Builder</h4>
+                    <p>Create a professional resume.</p>
+                    <a href="{% url 'resume_builder' %}" class="btn btn-primary">
+                        Build
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h4>📑 Resume Analyzer</h4>
+                    <p>Analyze your resume with AI.</p>
+                    <a href="{% url 'resume_analyzer' %}" class="btn btn-secondary">
+                        Analyze
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h4>🛣 Career Roadmap</h4>
+                    <p>Follow your learning roadmap.</p>
+                    <a href="{% url 'career_roadmap' %}" class="btn btn-dark">
+                        View
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h4>🎤 Interview Preparation</h4>
+                    <p>Practice interview questions.</p>
+                    <a href="{% url 'interview_preparation' %}" class="btn btn-primary">
+                        Practice
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h4>💼 Jobs & Internships</h4>
+                    <p>Find jobs and internships.</p>
+                    <a href="{% url 'jobs' %}" class="btn btn-success">
+                        Explore
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card shadow h-100">
+                <div class="card-body text-center">
+                    <h4>📞 Contact</h4>
+                    <p>Contact the administrator.</p>
+                    <a href="{% url 'contact' %}" class="btn btn-danger">
+                        Contact
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

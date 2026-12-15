@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Interview Preparation{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg">
+
+        <div class="card-header bg-primary text-white text-center">
+            <h2>🎯 Interview Preparation</h2>
+            <p>Prepare Yourself for Your Dream Job</p>
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-success">
+                <h4>Recommended Career</h4>
+                <h3>{{ career }}</h3>
+            </div>
+
+            <hr>
+
+            <h3 class="text-primary mb-3">
+                Technical Interview Questions
+            </h3>
+
+            {% for question in technical_questions %}
+            <div class="card mb-3">
+                <div class="card-body">
+
+                    <h5>
+                        Q{{ forloop.counter }}.
+                        {{ question }}
+                    </h5>
+
+                </div>
+            </div>
+            {% endfor %}
+
+            <hr>
+
+            <h3 class="text-success mb-3">
+                HR Interview Questions
+            </h3>
+
+            {% for question in hr_questions %}
+            <div class="card mb-3 border-success">
+                <div class="card-body">
+
+                    <h5>
+                        Q{{ forloop.counter }}.
+                        {{ question }}
+                    </h5>
+
+                </div>
+            </div>
+            {% endfor %}
+
+            <hr>
+
+            <h3 class="text-danger">
+                Interview Tips
+            </h3>
+
+            <ul class="list-group">
+
+                <li class="list-group-item">
+                    ✔ Research the company before the interview.
+                </li>
+
+                <li class="list-group-item">
+                    ✔ Practice common interview questions.
+                </li>
+
+                <li class="list-group-item">
+                    ✔ Explain your projects confidently.
+                </li>
+
+                <li class="list-group-item">
+                    ✔ Improve communication skills.
+                </li>
+
+                <li class="list-group-item">
+                    ✔ Maintain eye contact and confidence.
+                </li>
+
+                <li class="list-group-item">
+                    ✔ Ask thoughtful questions at the end.
+                </li>
+
+            </ul>
+
+            <div class="text-center mt-4">
+
+                <a href="{% url 'dashboard' %}" class="btn btn-success">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'recommendation' %}" class="btn btn-primary">
+                    Back
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

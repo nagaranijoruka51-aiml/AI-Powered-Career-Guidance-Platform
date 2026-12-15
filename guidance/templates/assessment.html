@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+            <h2>Career Assessment Test</h2>
+        </div>
+        <div class="card-body">
+            <div class="alert alert-info">
+                <strong>Instructions:</strong>
+                <ul>
+                    <li>Select your area of interest.</li>
+                    <li>Rate yourself from <b>1 to 10</b>.</li>
+                    <li>1 = Beginner</li>
+                    <li>10 = Expert</li>
+                </ul>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+                
+                {% if form.errors %}
+                    <div class="alert alert-danger">
+                        <strong>Please correct the following errors:</strong>
+                        {{ form.errors }}
+                    </div>
+                {% endif %}
+
+                <div class="mb-4">
+                    <label><b>Career Interest</b></label>
+                    {{ form.interest }}
+                </div>
+
+                <table class="table table-bordered table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th width="70%">Assessment Question</th>
+                            <th>Rating (1-10)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Programming Skills</td>
+                            <td>{{ form.programming }}</td>
+                        </tr>
+                        <tr>
+                            <td>Communication Skills</td>
+                            <td>{{ form.communication }}</td>
+                        </tr>
+                        <tr>
+                            <td>Logical Thinking</td>
+                            <td>{{ form.logical }}</td>
+                        </tr>
+                        <tr>
+                            <td>Creativity</td>
+                            <td>{{ form.creativity }}</td>
+                        </tr>
+                        <tr>
+                            <td>Leadership Skills</td>
+                            <td>{{ form.leadership }}</td>
+                        </tr>
+                        <tr>
+                            <td>Problem Solving</td>
+                            <td>{{ form.problem_solving }}</td>
+                        </tr>
+                        <tr>
+                            <td>Teamwork</td>
+                            <td>{{ form.teamwork }}</td>
+                        </tr>
+                        <tr>
+                            <td>Analytical Skills</td>
+                            <td>{{ form.analytical }}</td>
+                        </tr>
+                        <tr>
+                            <td>Technical Skills</td>
+                            <td>{{ form.technical }}</td>
+                        </tr>
+                        <tr>
+                            <td>Confidence</td>
+                            <td>{{ form.confidence }}</td>
+                        </tr>
+                        <tr>
+                            <td>Learning Ability</td>
+                            <td>{{ form.learning }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <hr>
+
+                <h4 class="text-primary">
+                    Additional Self Assessment
+                </h4>
+
+                <table class="table table-bordered">
+                    <tr>
+                        <td>How interested are you in Artificial Intelligence?</td>
+                        <td>
+                            <select class="form-control" name="ai_interest">
+                                <option>1</option><option>2</option><option>3</option>
+                                <option>4</option><option>5</option><option>6</option>
+                                <option>7</option><option>8</option><option>9</option><option>10</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>How confident are you in solving real-world problems?</td>
+                        <td>
+                            <select class="form-control" name="real_world_confidence">
+                                <option>1</option><option>2</option><option>3</option>
+                                <option>4</option><option>5</option><option>6</option>
+                                <option>7</option><option>8</option><option>9</option><option>10</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>How comfortable are you working in a team?</td>
+                        <td>
+                            <select class="form-control" name="team_comfort">
+                                <option>1</option><option>2</option><option>3</option>
+                                <option>4</option><option>5</option><option>6</option>
+                                <option>7</option><option>8</option><option>9</option><option>10</option>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+
+                <div class="text-center">
+                    <button type="submit" class="btn btn-success btn-lg">
+                        Submit Assessment
+                    </button>
+
+                    <a href="{% url 'dashboard' %}" class="btn btn-secondary btn-lg">
+                        Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

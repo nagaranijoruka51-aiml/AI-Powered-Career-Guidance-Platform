@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Resume Preview{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+<div class="card shadow-lg p-4">
+
+<h2 class="text-center">{{ name }}</h2>
+
+<p class="text-center">
+{{ email }} |
+{{ phone }} |
+{{ location }}
+</p>
+
+<hr>
+
+<h4>Career Objective</h4>
+<p>{{ objective }}</p>
+
+<h4>Education</h4>
+<p>{{ education|linebreaks }}</p>
+
+<h4>Skills</h4>
+<p>{{ skills|linebreaks }}</p>
+
+<h4>Projects</h4>
+<p>{{ projects|linebreaks }}</p>
+
+<h4>Experience</h4>
+<p>{{ experience|linebreaks }}</p>
+
+<h4>Certifications</h4>
+<p>{{ certifications|linebreaks }}</p>
+
+<h4>Languages</h4>
+<p>{{ languages }}</p>
+
+<div class="text-center mt-4">
+
+<button class="btn btn-success" onclick="window.print()">
+Print / Save as PDF
+</button>
+
+<a href="{% url 'resume_builder' %}" class="btn btn-primary">
+Edit Resume
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

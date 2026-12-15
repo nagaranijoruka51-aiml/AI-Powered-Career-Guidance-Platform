@@ -1,0 +1,143 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white text-center">
+
+            <h2>AI Career Recommendation</h2>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="alert alert-success text-center">
+
+                <h3>Your Recommended Career</h3>
+
+                <hr>
+
+                <h2 class="text-primary">
+
+                    {{ career }}
+
+                </h2>
+
+            </div>
+
+            <div class="card mt-4">
+
+                <div class="card-header bg-primary text-white">
+
+                    Required Skills
+
+                </div>
+
+                <div class="card-body">
+
+                    <ul>
+
+                        {% for skill in skills %}
+
+                        <li>
+
+                            {{ skill }}
+
+                        </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="card mt-4">
+
+                <div class="card-header bg-warning">
+
+                    Recommended Courses
+
+                </div>
+
+                <div class="card-body">
+
+                    <ul>
+
+                        {% for course in courses %}
+
+                        <li>
+
+                            {{ course }}
+
+                        </li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+            <div class="card mt-4">
+
+                <div class="card-header bg-info text-white">
+
+                    Career Roadmap
+
+                </div>
+
+                <div class="card-body">
+
+                    <ol>
+
+                        {% for step in roadmap %}
+
+                        <li>
+
+                            {{ step }}
+
+                        </li>
+
+                        {% endfor %}
+
+                    </ol>
+
+                </div>
+
+            </div>
+
+
+            <div class="text-center mt-4">
+
+                <a href="{% url 'assessment' %}"
+
+                   class="btn btn-primary">
+
+                    Take Assessment Again
+
+                </a>
+
+                <a href="{% url 'dashboard' %}"
+
+                   class="btn btn-success">
+
+                    Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

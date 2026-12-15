@@ -1,0 +1,347 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-primary text-white text-center">
+
+            <h2>🤖 AI Resume Analyzer</h2>
+
+            <p class="mb-0">
+                Upload your Resume and receive AI-powered feedback
+            </p>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+
+                    <label class="form-label fw-bold">
+                        Upload Resume (PDF / DOCX)
+                    </label>
+
+                    <input
+                        type="file"
+                        name="resume"
+                        class="form-control"
+                        accept=".pdf,.doc,.docx"
+                        required>
+
+                </div>
+
+                <button class="btn btn-primary w-100" type="submit">
+
+                    🚀 Analyze Resume
+
+                </button>
+
+            </form>
+
+
+            <div id="loading" class="text-center mt-4" style="display:none;">
+
+                <div class="spinner-border text-primary"></div>
+
+                <h5 class="mt-3">
+
+                    AI is analyzing your resume...
+
+                </h5>
+
+            </div>
+
+            {% if result %}
+
+            <hr>
+
+            <h2 class="text-center text-success mb-4">
+
+                AI Resume Analysis Report
+
+            </h2>
+
+
+            <h4>Resume Score</h4>
+
+            <div class="progress mb-4" style="height:30px;">
+
+                <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+
+                     style="width:{{ result.Resume_Score }}%;">
+
+                    {{ result.Resume_Score }}/100
+
+                </div>
+
+            </div>
+
+
+            <h4>ATS Compatibility Score</h4>
+
+            <div class="progress mb-4" style="height:30px;">
+
+                <div class="progress-bar bg-info progress-bar-striped progress-bar-animated"
+
+                     style="width:{{ result.ATS_Compatibility_Score }}%;">
+
+                    {{ result.ATS_Compatibility_Score }}/100
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+
+                <div class="col-md-6">
+
+                    <div class="card border-success mb-4 shadow">
+
+                        <div class="card-header bg-success text-white">
+
+                            ✅ Strengths
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <ul>
+
+                                {% for item in result.Strengths %}
+
+                                <li>{{ item }}</li>
+
+                                {% empty %}
+
+                                <li>No strengths found.</li>
+
+                                {% endfor %}
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <div class="card border-danger mb-4 shadow">
+
+                        <div class="card-header bg-danger text-white">
+
+                            ❌ Weaknesses
+
+                        </div>
+
+                        <div class="card-body">
+
+                            <ul>
+
+                                {% for item in result.Weaknesses %}
+
+                                <li>{{ item }}</li>
+
+                                {% empty %}
+
+                                <li>No weaknesses detected.</li>
+
+                                {% endfor %}
+
+                            </ul>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="card mb-4 shadow">
+
+                <div class="card-header bg-warning">
+
+                    🚀 Missing Technical Skills
+
+                </div>
+
+                <div class="card-body">
+
+                    {% for skill in result.Missing_Technical_Skills %}
+
+                    <span class="badge bg-danger p-2 m-1">
+
+                        {{ skill }}
+
+                    </span>
+
+                    {% empty %}
+
+                    <span class="text-success">
+
+                        No missing technical skills.
+
+                    </span>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+
+            <div class="card mb-4 shadow">
+
+                <div class="card-header bg-secondary text-white">
+
+                    ✍ Grammar Improvements
+
+                </div>
+
+                <div class="card-body">
+
+                    <ul>
+
+                        {% for item in result.Grammar_Improvements %}
+
+                        <li>{{ item }}</li>
+
+                        {% empty %}
+
+                        <li>No grammar issues found.</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="card mb-4 shadow">
+
+                <div class="card-header bg-primary text-white">
+
+                    💡 Personalized Suggestions
+
+                </div>
+
+                <div class="card-body">
+
+                    <ul>
+
+                        {% for item in result.Personalized_Suggestions %}
+
+                        <li>{{ item }}</li>
+
+                        {% empty %}
+
+                        <li>No suggestions available.</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="card mb-4 shadow">
+
+                <div class="card-header bg-dark text-white">
+
+                    🎯 Best Career Match
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <h3 class="text-success">
+
+                        {{ result.Best_Career_Match }}
+
+                    </h3>
+
+                </div>
+
+            </div>
+
+
+            <div class="card mb-4 shadow">
+
+                <div class="card-header bg-info text-white">
+
+                    📜 Recommended Certifications
+
+                </div>
+
+                <div class="card-body">
+
+                    <ul>
+
+                        {% for item in result.Recommended_Certifications %}
+
+                        <li>{{ item }}</li>
+
+                        {% empty %}
+
+                        <li>No certifications recommended.</li>
+
+                        {% endfor %}
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="alert alert-success shadow">
+
+                <h4>
+
+                    ⭐ Final Verdict
+
+                </h4>
+
+                <p class="mb-0">
+
+                    {{ result.Final_Verdict }}
+
+                </p>
+
+            </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+document.querySelector("form").addEventListener("submit", function(){
+
+    document.getElementById("loading").style.display="block";
+
+});
+
+</script>
+
+{% endblock %}
